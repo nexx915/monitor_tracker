@@ -1,0 +1,676 @@
+2025-11-16 17:30:55,941 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8281320195:AAEXwegid-jZ0qj6jMU1G_0puZdvMFi1c5M/sendMessage "HTTP/1.1 200 OK"
+2025-11-16 17:30:55,942 - telegram_notifier - INFO - Telegram message sent successfully
+2025-11-16 17:30:55,943 - telegram_notifier - INFO - Sent alert: new_monitor for Monitor LED 32" i większy LG UltraGear 34GS95QE-B OLED
+2025-11-16 17:30:56,945 - telegram_notifier - ERROR - Failed to send Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:30:56,946 - telegram_notifier - ERROR - Error sending Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+Traceback (most recent call last):
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 330, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_httpxrequest.py", line 268, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1530, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1617, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1645, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1682, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1719, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_transports\default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 135, in handle_async_request
+    await self._response_closed()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 250, in _response_closed
+    await self.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_backends\anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\streams\tls.py", line 234, in aclose
+    await self.transport_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1323, in aclose
+    self._transport.close()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\proactor_events.py", line 109, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 833, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 140, in send_message
+    asyncio.run(self._send_message_async(message))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 122, in _send_message_async
+    await self.bot.send_message(
+    ...<4 lines>...
+    )
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 846, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 703, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 342, in _request_wrapper
+    raise NetworkError(f"Unknown error in HTTP implementation: {exc!r}") from exc
+telegram.error.NetworkError: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:30:56,950 - telegram_notifier - INFO - Sent alert: new_monitor for Monitor LED 22" i mniejszy ASUS ZenScreen Duo OLED MQ149CD
+2025-11-16 17:30:58,125 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8281320195:AAEXwegid-jZ0qj6jMU1G_0puZdvMFi1c5M/sendMessage "HTTP/1.1 200 OK"
+2025-11-16 17:30:58,126 - telegram_notifier - INFO - Telegram message sent successfully
+2025-11-16 17:30:58,127 - telegram_notifier - INFO - Sent alert: new_monitor for Monitor LED 22" i mniejszy ASUS ZenScreen OLED MQ16AHE
+2025-11-16 17:30:59,128 - telegram_notifier - ERROR - Failed to send Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:30:59,129 - telegram_notifier - ERROR - Error sending Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+Traceback (most recent call last):
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 330, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_httpxrequest.py", line 268, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1530, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1617, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1645, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1682, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1719, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_transports\default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 135, in handle_async_request
+    await self._response_closed()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 250, in _response_closed
+    await self.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_backends\anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\streams\tls.py", line 234, in aclose
+    await self.transport_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1323, in aclose
+    self._transport.close()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\proactor_events.py", line 109, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 833, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 140, in send_message
+    asyncio.run(self._send_message_async(message))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 122, in _send_message_async
+    await self.bot.send_message(
+    ...<4 lines>...
+    )
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 846, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 703, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 342, in _request_wrapper
+    raise NetworkError(f"Unknown error in HTTP implementation: {exc!r}") from exc
+telegram.error.NetworkError: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:30:59,133 - telegram_notifier - INFO - Sent alert: below_threshold for Monitor LED 22" i mniejszy ASUS ZenScreen OLED MQ16AHE
+2025-11-16 17:31:00,277 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8281320195:AAEXwegid-jZ0qj6jMU1G_0puZdvMFi1c5M/sendMessage "HTTP/1.1 200 OK"
+2025-11-16 17:31:00,278 - telegram_notifier - INFO - Telegram message sent successfully
+2025-11-16 17:31:00,279 - telegram_notifier - INFO - Sent alert: new_monitor for Monitor LED 22" i mniejszy ViewSonic VP16-OLED
+2025-11-16 17:31:01,280 - telegram_notifier - ERROR - Failed to send Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:31:01,281 - telegram_notifier - ERROR - Error sending Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+Traceback (most recent call last):
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 330, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_httpxrequest.py", line 268, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1530, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1617, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1645, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1682, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1719, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_transports\default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 135, in handle_async_request
+    await self._response_closed()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 250, in _response_closed
+    await self.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_backends\anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\streams\tls.py", line 234, in aclose
+    await self.transport_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1323, in aclose
+    self._transport.close()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\proactor_events.py", line 109, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 833, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 140, in send_message
+    asyncio.run(self._send_message_async(message))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 122, in _send_message_async
+    await self.bot.send_message(
+    ...<4 lines>...
+    )
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 846, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 703, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 342, in _request_wrapper
+    raise NetworkError(f"Unknown error in HTTP implementation: {exc!r}") from exc
+telegram.error.NetworkError: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:31:01,283 - telegram_notifier - INFO - Sent alert: below_threshold for Monitor LED 22" i mniejszy ViewSonic VP16-OLED
+2025-11-16 17:31:02,452 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8281320195:AAEXwegid-jZ0qj6jMU1G_0puZdvMFi1c5M/sendMessage "HTTP/1.1 200 OK"
+2025-11-16 17:31:02,453 - telegram_notifier - INFO - Telegram message sent successfully
+2025-11-16 17:31:02,455 - telegram_notifier - INFO - Sent alert: new_monitor for Monitor LED 27" (26,5"-28,4") LG UltraGear 27GX704A-B OLED
+2025-11-16 17:31:03,456 - telegram_notifier - ERROR - Failed to send Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:31:03,457 - telegram_notifier - ERROR - Error sending Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+Traceback (most recent call last):
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 330, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_httpxrequest.py", line 268, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1530, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1617, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1645, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1682, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1719, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_transports\default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 135, in handle_async_request
+    await self._response_closed()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 250, in _response_closed
+    await self.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_backends\anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\streams\tls.py", line 234, in aclose
+    await self.transport_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1323, in aclose
+    self._transport.close()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\proactor_events.py", line 109, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 833, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 140, in send_message
+    asyncio.run(self._send_message_async(message))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 122, in _send_message_async
+    await self.bot.send_message(
+    ...<4 lines>...
+    )
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 846, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 703, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 342, in _request_wrapper
+    raise NetworkError(f"Unknown error in HTTP implementation: {exc!r}") from exc
+telegram.error.NetworkError: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:31:03,461 - telegram_notifier - INFO - Sent alert: new_monitor for Monitor SAMSUNG Odyssey OLED G6 LS27DG610SUXEN 27 QHD OLED 0.03 ms 240Hz
+2025-11-16 17:31:04,624 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8281320195:AAEXwegid-jZ0qj6jMU1G_0puZdvMFi1c5M/sendMessage "HTTP/1.1 200 OK"
+2025-11-16 17:31:04,624 - telegram_notifier - INFO - Telegram message sent successfully
+2025-11-16 17:31:04,625 - telegram_notifier - INFO - Sent alert: below_threshold for Monitor SAMSUNG Odyssey OLED G6 LS27DG610SUXEN 27 QHD OLED 0.03 ms 240Hz
+2025-11-16 17:31:05,627 - telegram_notifier - ERROR - Failed to send Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:31:05,628 - telegram_notifier - ERROR - Error sending Telegram message: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+Traceback (most recent call last):
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 330, in _request_wrapper
+    code, payload = await self.do_request(
+                    ^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_httpxrequest.py", line 268, in do_request
+    res = await self._client.request(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1530, in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1617, in send
+    response = await self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1645, in _send_handling_auth
+    response = await self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1682, in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_client.py", line 1719, in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpx\_transports\default.py", line 366, in handle_async_request
+    resp = await self._pool.handle_async_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 256, in handle_async_request
+    raise exc from None
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection_pool.py", line 236, in handle_async_request
+    response = await connection.handle_async_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        pool_request.request
+        ^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\connection.py", line 103, in handle_async_request
+    return await self._connection.handle_async_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 135, in handle_async_request
+    await self._response_closed()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 250, in _response_closed
+    await self.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_async\http11.py", line 258, in aclose
+    await self._network_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\httpcore\_backends\anyio.py", line 53, in aclose
+    await self._stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\streams\tls.py", line 234, in aclose
+    await self.transport_stream.aclose()
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\anyio\_backends\_asyncio.py", line 1323, in aclose
+    self._transport.close()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\proactor_events.py", line 109, in close
+    self._loop.call_soon(self._call_connection_lost, None)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 833, in call_soon
+    self._check_closed()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 556, in _check_closed
+    raise RuntimeError('Event loop is closed')
+RuntimeError: Event loop is closed
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 140, in send_message
+    asyncio.run(self._send_message_async(message))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Python313\Lib\asyncio\base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\nexx\Pictures\monitor_tracker_cc\telegram_notifier.py", line 122, in _send_message_async
+    await self.bot.send_message(
+    ...<4 lines>...
+    )
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 525, in decorator
+    result = await func(self, *args, **kwargs)  # skipcq: PYL-E1102
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 846, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 703, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 613, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\_bot.py", line 641, in _do_post
+    return await request.post(
+           ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 200, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "C:\Users\nexx\AppData\Roaming\Python\Python313\site-packages\telegram\request\_baserequest.py", line 342, in _request_wrapper
+    raise NetworkError(f"Unknown error in HTTP implementation: {exc!r}") from exc
+telegram.error.NetworkError: Unknown error in HTTP implementation: RuntimeError('Event loop is closed')
+2025-11-16 17:31:05,635 - telegram_notifier - INFO - Sent alert: new_monitor for Gaming-monitor ASUS ROG Strix OLED XG27AQDMG Czarny
+2025-11-16 17:31:06,635 - scheduler - INFO - Sending scan summary...
+2025-11-16 17:31:06,793 - httpx - INFO - HTTP Request: POST https://api.telegram.org/bot8281320195:AAEXwegid-jZ0qj6jMU1G_0puZdvMFi1c5M/sendMessage "HTTP/1.1 200 OK"
+2025-11-16 17:31:06,794 - telegram_notifier - INFO - Telegram message sent successfully
+2025-11-16 17:31:06,794 - telegram_notifier - INFO - Sent scan summary
+2025-11-16 17:31:06,795 - scheduler - INFO - ============================================================
+2025-11-16 17:31:06,795 - scheduler - INFO - Scan completed at 2025-11-16 17:31:06
+2025-11-16 17:31:06,795 - scheduler - INFO - Total alerts: 12
+2025-11-16 17:31:06,795 - scheduler - INFO - ============================================================
+2025-11-16 17:31:06,795 - scheduler - INFO - Scheduler started. Press Ctrl+C to exit.
+2025-11-16 17:31:06,795 - apscheduler.scheduler - INFO - Added job "Monitor Price Scan" to job store "default"
+2025-11-16 17:31:06,795 - apscheduler.scheduler - INFO - Scheduler started
